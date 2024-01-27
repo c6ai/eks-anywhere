@@ -3,8 +3,8 @@ package workload_test
 import (
 	"context"
 	"fmt"
-	"os"
 	"strings"
+
 	"testing"
 
 	"github.com/golang/mock/gomock"
@@ -150,7 +150,6 @@ func (c *createTestSetup) expectWrite() {
 
 func TestCreateRunSuccess(t *testing.T) {
 	features.ClearCache()
-	os.Setenv(features.UseControllerForCli, "true")
 	test := newCreateTest(t)
 	test.expectSetup()
 	test.expectPreflightValidationsToPass()
@@ -168,7 +167,6 @@ func TestCreateRunSuccess(t *testing.T) {
 
 func TestCreateRunFail(t *testing.T) {
 	features.ClearCache()
-	os.Setenv(features.UseControllerForCli, "true")
 	test := newCreateTest(t)
 	test.expectSetup()
 	test.expectPreflightValidationsToPass()
@@ -185,7 +183,6 @@ func TestCreateRunFail(t *testing.T) {
 
 func TestCreateRunValidateFail(t *testing.T) {
 	features.ClearCache()
-	os.Setenv(features.UseControllerForCli, "true")
 	test := newCreateTest(t)
 	test.provider.EXPECT().Name()
 	test.gitOpsManager.EXPECT().Validations(test.ctx, test.clusterSpec)
@@ -219,7 +216,6 @@ func TestCreateRunGitOpsConfigFail(t *testing.T) {
 
 func TestCreateRunWriteClusterConfigFail(t *testing.T) {
 	features.ClearCache()
-	os.Setenv(features.UseControllerForCli, "true")
 	test := newCreateTest(t)
 	test.expectSetup()
 	test.expectPreflightValidationsToPass()
